@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Crick Boat Show – Festive Gift Voucher</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+
+<style>
+  /* ===== Design Tokens ===== */
+  :root{
+    --bg-deep:#0b1f16;         /* deep green */
+    --surface:#ffffff;         /* card */
+    --ink:#0f1720;             /* primary text */
+    --ink-2:#475569;           /* secondary text */
+    --brand:#aa1428;           /* festive red */
+    --brand-2:#0a6a40;         /* holly green */
+    --accent:#caa861;          /* warm gold */
+    --muted:#e6e6e6;           /* borders */
+  }
+
+  html,body{
+    height:100%;
+    margin:0;
+    background:radial-gradient(1200px 800px at 20% -10%, #113a2c 0%, #0b2b20 40%, var(--bg-deep) 100%);
+    color:var(--ink);
+    font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  }
+
+  /* Snow canvas */
+  #snow{position:fixed; inset:0; z-index:0; pointer-events:none;}
+
+  /* Layout */
+  .wrap{position:relative; z-index:1; min-height:100dvh; display:grid; place-items:center; padding:24px;}
+  .card{width:min(920px, 92vw); background:var(--surface); border-radius:16px; box-shadow:0 24px 70px rgba(0,0,0,.35); overflow:hidden;}
+  .frame{height:8px; background:linear-gradient(90deg, var(--brand), var(--accent), var(--brand-2), var(--accent), var(--brand));}
+  .content{padding:32px 36px 28px;}
+
+  /* Header */
+  .eyebrow{
+    display:inline-block; font-weight:700; letter-spacing:.08em; font-size:12px; color:#fff;
+    background:linear-gradient(90deg, var(--brand), var(--brand-2));
+    padding:6px 10px; border-radius:999px;
+  }
+  h1{
+    margin:14px 0 8px; font-family:"Playfair Display", Georgia, serif;
+    font-weight:700; font-size:clamp(26px, 3.2vw, 36px); line-height:1.15;
+  }
+  .sub{color:var(--ink-2); font-size:15px; line-height:1.6; max-width:72ch;}
+
+  /* Info panels */
+  .grid{display:grid; gap:22px; grid-template-columns:1.1fr .9fr; margin-top:22px;}
+  @media (max-width:880px){ .grid{ grid-template-columns:1fr; } }
+
+  .panel{border:1px solid var(--muted); border-radius:12px; padding:18px 18px 14px; background:#fff;}
+  .panel h2{margin:0 0 10px; font-family:"Playfair Display", Georgia, serif; font-size:22px; color:var(--brand);}
+  .list{margin:0; padding-left:18px; color:var(--ink); font-size:14.5px; line-height:1.65;}
+  .chips{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;}
+  .chip{border:1px dashed #d8c9a2; background:#fff8e6; color:#6a5525; border-radius:999px; padding:6px 10px; font-size:12.5px; font-weight:600;}
+
+  /* Ticket Summary */
+  .summary{margin-top:22px; border:1px solid var(--muted); border-radius:14px; overflow:hidden; background:linear-gradient(180deg, #fff, #fffdf6);}
+  .summary-head{display:flex; align-items:center; gap:14px; padding:14px 16px; background:linear-gradient(90deg, #f7f2e6 0%, #fff 60%); border-bottom:1px solid #eee;}
+  .seal{width:44px; height:44px; border-radius:50%; background:radial-gradient(circle at 30% 30%, #fff 0, #f3e7c6 60%, #e3c67a 100%); border:3px double var(--accent); display:grid; place-items:center; font-size:22px;}
+  .summary-title{font-weight:700; letter-spacing:.02em; color:var(--brand-2);}
+
+  .kv{display:grid; grid-template-columns:1fr 1fr; gap:14px; padding:16px;}
+  @media (max-width:720px){ .kv{ grid-template-columns:1fr; } }
+  .field{border:1px solid #eee; border-radius:10px; padding:10px 12px; background:#fff;}
+  .label{font-size:12px; font-weight:600; color:#805b1f; text-transform:uppercase; letter-spacing:.04em;}
+  .value{font-size:16px; margin-top:4px;}
+
+  /* Footer terms */
+  .terms{padding:16px; color:#6b5a3a; font-size:13px; border-top:1px solid #eee; background:#fffdf8;}
+
+  /* Print */
+  @media print{
+    #snow{display:none !important;}
+    body{background:#fff;}
+    .card{box-shadow:none; border:1px solid #ddd;}
+  }
+</style>
+</head>
+<body>
+
+<!-- Animated snow canvas -->
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <div class="card" role="document" aria-label="Crick Boat Show Voucher">
+    <div class="frame" aria-hidden="true"></div>
+    <div class="content">
+      <span class="eyebrow">MERRY CHRISTMAS — GIFT VOUCHER</span>
+      <h1>Crick Boat Show</h1>
+      <p class="sub">
+        Britain’s biggest inland waterways celebration—boats, exhibitors, free trips, live music, and plenty of festive cheer at Crick Marina.
+      </p>
+
+      <!-- Highlights (clean, no links) -->
+      <div class="grid">
+        <section class="panel" aria-label="Highlights">
+          <h2>Highlights</h2>
+          <ul class="list">
+            <li>Explore new and historic boats across the marina.</li>
+            <li>Enjoy free advice seminars and masterclasses.</li>
+            <li>Take free boat trips on the canal during the show.</li>
+            <li>Live music and a real ale &amp; cider marquee.</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">200+ Exhibitors</span>
+            <span class="chip">Music &amp; Real Ale Festival</span>
+            <span class="chip">Family‑friendly</span>
+          </div>
+        </section>
+
+        <!-- Event Info (clean, no links) -->
+        <section class="panel" aria-label="Event Info">
+          <h2>Event Info</h2>
+          <ul class="list">
+            <li>Venue: Crick Marina, West Haddon Road, Crick, Northamptonshire, NN6&nbsp;7SQ.</li>
+            <li>Held over the Late May Bank Holiday weekend.</li>
+            <li>Organised with Waterways World and Canal &amp; River Trust.</li>
+            <li>Plan ahead: comfortable footwear and weather‑ready clothing recommended.</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">Grand Union Canal</span>
+            <span class="chip">Festival Atmosphere</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- Ticket Summary (Saturday only + To/From) -->
+      <section class="summary" aria-label="Ticket Summary">
+        <div class="summary-head">
+          <div class="seal" aria-hidden="true">⚓</div>
+          <div class="summary-title">Ticket Summary</div>
+        </div>
+
+        <div class="kv">
+          <div class="field">
+            <div class="label">To</div>
+            <div class="value">Graham Pitts</div>
+          </div>
+          <div class="field">
+            <div class="label">From</div>
+            <div class="value">Your favorite expert in all things, Cameron Pitts</div>
+          </div>
+
+          <div class="field">
+            <div class="label">Event</div>
+            <div class="value">Crick Boat Show — Saturday 23 May 2026</div>
+          </div>
+          <div class="field">
+            <div class="label">Time</div>
+            <div class="value">10:00 – 18:00</div>
+          </div>
+
+          <div class="field">
+            <div class="label">Venue</div>
+            <div class="value">Crick Marina, West Haddon Rd, Crick, Northamptonshire, NN6 7SQ</div>
+          </div>
+          <div class="field">
+            <div class="label">Unique Ticket No.</div>
+            <div class="value">98425-26-1-152173-1</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="terms">
+        <strong>Terms (summary):</strong> This festive voucher is for gifting and presentation. Entry is governed by the official e‑ticket and event terms. Times and activities may be subject to change.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Smooth snowfall (canvas) -->
+<script>
+(() => {
+  const canvas = document.getElementById('snow');
+  const ctx = canvas.getContext('2d');
+  let W, H, flakes;
+
+  function size() {
+    const dpr = Math.max(1, window.devicePixelRatio || 1);
+    W = canvas.width = Math.floor(window.innerWidth * dpr);
+    H = canvas.height = Math.floor(window.innerHeight * dpr);
+    canvas.style.width = window.innerWidth + 'px';
+    canvas.style.height = window.innerHeight + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function makeFlakes(n = 200) {
+    flakes = new Array(n).fill(0).map(() => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: 0.8 + Math.random() * 2.4,
+      s: 0.4 + Math.random() * 1.0,  // fall speed
+      w: 0.5 + Math.random() * 1.5,  // horizontal drift
+      p: Math.random() * Math.PI * 2 // phase
+    }));
+  }
+
+  function tick() {
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    ctx.fillStyle = 'rgba(255,255,255,0.92)';
+
+    for (let f of flakes) {
+      f.p += 0.01;
+      f.y += f.s;
+      f.x += Math.sin(f.p) * f.w;
+
+      if (f.y > window.innerHeight + 6) { f.y = -10; f.x = Math.random() * window.innerWidth; }
+      if (f.x > window.innerWidth + 6) { f.x = -6; }
+      if (f.x < -6) { f.x = window.innerWidth + 6; }
+
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+
+  window.addEventListener('resize', () => { size(); makeFlakes(flakes?.length || 200); });
+  size(); makeFlakes(220); requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
+``
